@@ -19,8 +19,8 @@ dockermgr update couchdb
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/couchdb/couchdb/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/couchdb/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/couchdb/couchdb/latest/rootfs"
+mkdir -p "/srv/$USER/docker/couchdb/rootfs"
 git clone "https://github.com/dockermgr/couchdb" "$HOME/.local/share/CasjaysDev/dockermgr/couchdb"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/couchdb/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=couchdb
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/couchdb/couchdb/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/couchdb/couchdb/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/couchdb/couchdb/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/couchdb/couchdb/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
